@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -19,6 +18,22 @@ pipeline {
         stage('Python Syntax Check') {
             steps {
                 sh 'python3 -m py_compile app.py'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                            -Dsonar.host.url=-Dsonar.host.url=http://172.17.0.1:9000 \
+                            -Dsonar.token=\$SONAR_AUTH_TOKEN
+                        """
+                    }
+                }
             }
         }
 
