@@ -29,7 +29,6 @@ pipeline {
                     withSonarQubeEnv('SonarQube') {
                         sh """
                             ${scannerHome}/bin/sonar-scanner \
-                            -Dsonar.host.url=-Dsonar.host.url=http://172.17.0.1:9000 \
                             -Dsonar.token=\$SONAR_AUTH_TOKEN
                         """
                     }
